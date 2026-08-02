@@ -12,11 +12,8 @@ class SettingsController extends Controller
      */
     public function storeDefaultTaskStatus(Request $request)
     {
-        $data = $request->input('default_task_status');
-        $booleanValue = $data === '1' || $data === true || $data === 'true';
-
         $settings = Settings::query()->firstOrCreate([]);
-        $settings->update(['default_task_status' => $booleanValue]);
+        $settings->update(['default_task_status' => $request->boolean('default_task_status')]);
 
         return response()->json($settings);
     }
