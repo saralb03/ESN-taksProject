@@ -39,11 +39,17 @@
                             </div>
                         </form>
 
+                        <div id="task-filters" class="btn-group mb-3" role="group" aria-label="Filter tasks">
+                            <button type="button" class="btn btn-sm btn-outline-primary filter-btn active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="pending">Pending</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="completed">Completed</button>
+                        </div>
+
                         <div id="task-list" class="d-grid gap-2">
                             @foreach ($tasks as $task)
-                                <div class="task-item card border-0 shadow-sm" data-task-id="{{ $task->id }}">
+                                <div class="task-item card border-0 shadow-sm" data-task-id="{{ $task->id }}" data-completed="{{ $task->completed ? 1 : 0 }}">
                                     <div class="card-body d-flex justify-content-between align-items-center">
-                                        <div>
+                                        <div class="flex-grow-1 me-3">
                                             <div class="task-title fw-semibold {{ $task->completed ? 'text-decoration-line-through text-muted' : '' }}">
                                                 {{ $task->title }}
                                             </div>
@@ -52,6 +58,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-sm btn-outline-secondary edit-btn">Edit</button>
                                             <button type="button" class="btn btn-sm {{ $task->completed ? 'btn-outline-success' : 'btn-success' }} toggle-btn">
                                                 {{ $task->completed ? 'Undo' : 'Done' }}
                                             </button>

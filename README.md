@@ -5,8 +5,11 @@ A simple Laravel 13 task manager built with Bootstrap and jQuery for the front-e
 ## Features
 - View all tasks on the home page
 - Add tasks via AJAX without reloading the page
+- Edit a task's title via AJAX (inline editing)
 - Toggle completed state via AJAX
 - Delete tasks via AJAX
+- Filter tasks by all / pending / completed
+- Set a default status (pending/completed) applied to newly added tasks
 
 ## Run locally
 1. Install dependencies:

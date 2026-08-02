@@ -42,6 +42,20 @@ class TaskController extends Controller
     }
 
     /**
+     * Update a task's title through AJAX.
+     */
+    public function update(Request $request, Task $task)
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+        ]);
+
+        $task->update(['title' => trim($data['title'])]);
+
+        return response()->json($task->fresh());
+    }
+
+    /**
      * Toggle a task between completed and pending state.
      */
     public function toggle(Task $task)
