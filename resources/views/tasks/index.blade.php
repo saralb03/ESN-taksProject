@@ -24,7 +24,8 @@
                         <div id="feedback" class="alert d-none" role="alert"></div>
 
                         <form id="task-form" class="row g-2 mb-4">
-                            <div class="col-md-7">
+                            <div class="col-md-6">
+                                <label for="task-title" class="form-label small text-muted mb-1">Task name</label>
                                 <input id="task-title" type="text" class="form-control" name="title" placeholder="Enter a task name" maxlength="255" required>
                             </div>
                             <div class="col-md-3">
@@ -34,7 +35,8 @@
                                     <option value="1" {{ $defaultTaskStatus ? 'selected' : '' }}>Completed</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
+                                <label class="form-label small mb-1 invisible">Add</label>
                                 <button type="submit" class="btn btn-primary w-100">Add Task</button>
                             </div>
                         </form>
