@@ -14,7 +14,7 @@ class TaskController extends Controller
     public function index()
     {
         $tasks = Task::latest()->get();
-        $defaultTaskStatus = Settings::query()->value('default_task_status') ?? false;
+        $defaultTaskStatus = $this->defaultTaskStatus();
 
         return view('tasks.index', compact('tasks', 'defaultTaskStatus'));
     }
@@ -28,14 +28,9 @@ class TaskController extends Controller
             'title' => ['required', 'string', 'max:255'],
         ]);
 
-        $defaultTaskStatus = Settings::query()->value('default_task_status') ?? false;
-        $completed = $request->has('completed')
-            ? $request->boolean('completed')
-            : (bool) $defaultTaskStatus;
-
         $task = Task::create([
-            'title' => trim($data['title']),
-            'completed' => $completed,
+            'title' => $data['title'],
+            'completed' => $request->boolean('completed', $this->defaultTaskStatus()),
         ]);
 
         return response()->json($task);
@@ -50,7 +45,7 @@ class TaskController extends Controller
             'title' => ['required', 'string', 'max:255'],
         ]);
 
-        $task->update(['title' => trim($data['title'])]);
+        $task->update(['title' => $data['title']]);
 
         return response()->json($task->fresh());
     }
@@ -73,5 +68,13 @@ class TaskController extends Controller
         $task->delete();
 
         return response()->json(['success' => true]);
+    }
+
+    /**
+     * The default completed status applied to newly created tasks.
+     */
+    private function defaultTaskStatus(): bool
+    {
+        return Settings::query()->first()?->default_task_status ?? false;
     }
 }
